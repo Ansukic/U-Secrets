@@ -148,7 +148,7 @@ const Stat = (n, l) => h("div", { className: "stat", key: l }, h(Count, { v: n }
 const Item = (t, d) => h("div", { key: t }, h("b", null, t + " "), d);
 const Tile = (tag, title, kids, full, badge, src) => h("article", { className: "tile" + (full ? " full" : ""), key: title },
   h("div", { className: "th" }, h("span", { className: "pill" }, tag), badge ? h("span", { className: "badge" }, "★ " + badge) : null, h("h2", null, title)),
-  h("div", { className: "tb" }, kids, src ? Src(src) : null));
+  h("div", { className: "tb" }, kids));
 const H3 = t => h("h3", null, t);
 const P = t => h("p", null, t);
 
@@ -211,49 +211,19 @@ function Pool() {
     ], false, undefined, ["gaceta", "unamg"])
   ];
 }
-const S = {
-  law68: ["Law 68 of 1935", "https://revistas.unal.edu.co/index.php/revfacmed/article/download/23426/24150/81530", "Ley 68 de 1935 (7 de diciembre), Orgánica de la Universidad Nacional de Colombia (text reproduced by UNAL’s Revista de la Facultad de Medicina)."],
-  unesco: ["UNESCO", "https://whc.unesco.org/fr/listesindicatives/5759", "UNESCO World Heritage Centre. Tentative List: Ciudad Universitaria – University City of Bogotá."],
-  bauhaus: ["Bauhaus Atlas", "https://atlas-mobile.bauhaus-dessau.de/en/case-studies/the-owl-like-form-of-the-university-city-of-bogota/the-ciudad-universitaria-of-bogota-modern-influences-and-the-contributions-of-leopoldo-rother-and-fritz-karsen", "Schreiber, E. “The Ciudad Universitaria of Bogotá – Modern influences and the contributions of Leopoldo Rother and Fritz Karsen.” Bauhaus Atlas, Stiftung Bauhaus Dessau."],
-  espectador: ["El Espectador", "https://www.elespectador.com/educacion/el-campus-que-redefinio-la-educacion-del-pais-article-446367/", "“El campus que redefinió la educación del país.” El Espectador."],
-  wikicub: ["Wikipedia", "https://en.wikipedia.org/wiki/University_City_of_Bogot%C3%A1", "“University City of Bogotá” (the “White City”). Wikipedia."],
-  area: ["Acta Biológica Colombiana", "https://revistas.unal.edu.co/index.php/actabiol/article/download/63326/pdf/325528", "Rubiano & Chaparro (2006). Acta Biológica Colombiana 11(2): 87–102. Gives 121.35 ha for the campus, citing UNAL’s Oficina de Planeación (2004)."],
-  monuments: ["UNAL", "https://unal.edu.co/en/university/campus-locations-1", "Universidad Nacional de Colombia. “Campus locations”: 17 buildings declared national monuments."],
-  openpark: ["Hernández Medina", "https://repositorioslatinoamericanos.uchile.cl/handle/2250/3371745", "Hernández Medina, J. A. (2014). “Bordes de la ciudad universitaria de Bogotá: articulación y desarticulación de su contexto urbano.” Master’s thesis."],
-  eltiempo26: ["El Tiempo 2026", "https://www.eltiempo.com/vida/educacion/las-razones-detras-de-la-decision-de-la-universidad-nacional-de-implantar-controles-para-el-ingreso-al-campus-de-la-sede-bogota-3579221", "El Tiempo (18 Aug 2026). “Las razones detrás de la decisión de la Universidad Nacional de implementar controles para el ingreso al campus de la Sede Bogotá.”"],
-  vang25: ["Vanguardia 2025", "https://www.vanguardia.com/colombia/2025/09/12/revelan-nuevos-de-talles-de-la-explosion-en-universidad-nacional-de-bogota-que-dejo-un-herido/", "Vanguardia (12 Sep 2025). “Revelan nuevos detalles de explosión en la Universidad Nacional que dejó un herido.”"],
-  pub24: ["Publimetro 2024", "https://www.publimetro.co/bogota/2024/12/20/detalles-del-abuso-sexual-a-una-mujer-en-la-universidad-nacional-no-se-ha-hecho-la-denuncia-oficial/", "Publimetro (20 Dec 2024). “Detalles del abuso sexual a una mujer en la Universidad Nacional; no se ha hecho la denuncia oficial.”"],
-  blu: ["Blu Radio", "https://www.bluradio.com/regiones/bogota/estudiantes-y-docentes-frenaron-actos-violentos-de-encapuchados-en-la-nacional-segun-vicerrectora-so35", "Blu Radio. “Estudiantes y docentes frenaron actos violentos de encapuchados en la Nacional, según vicerrectora” (open-campus policy)."],
-  cams: ["Minuto30", "https://www.minuto30.com/desmanes-en-la-universidad-nacional-desalojaron-el-campus-y-no-habra-actividades-este-viernes/1725901/", "Minuto30. “Desmanes en la Universidad Nacional: desalojaron el campus y no habrá actividades este viernes” (security plan including expanding the camera system)."],
-  unimedios: ["Carta Universitaria", "http://historico.cartauniversitaria.unal.edu.co/ediciones/15/10.htm", "Carta Universitaria no. 15, Unimedios UNAL: Rother designed the campus master plan, whose perimeter is owl-shaped."],
-  icomos: ["ICOMOS Colombia", "https://www.icomoscolombia.org/listas-provisionales/university-city-of-bogot%C3%A1", "ICOMOS Colombia. “Ciudad Universitaria de Bogotá” (provisional list): the stadium oval forms the west side of the owl’s head; the pool and baseball field were never built."],
-  banrep: ["Credencial Historia", "https://www.banrepcultural.org/biblioteca-virtual/credencial-historia/numero-344/la-ciudad-universitaria-de-bogota", "“La Ciudad Universitaria de Bogotá.” Credencial Historia no. 344, Banco de la República: of the Instituto de Educación Física (1937) only the stadium was built."],
-  rcs: ["Rev. Colombiana de Sociología", "https://www.redalyc.org/pdf/5515/551556227003.pdf", "Revista Colombiana de Sociología, on the Alfonso López and El Campín stadiums: the Instituto de Educación Física was to include a covered 50 m Olympic pool (citing Niño, 2003); Rother drew the plan from the form of an owl."],
-  fsalmona: ["Fundación Salmona", "https://www.fundacionrogeliosalmona.org/biografia", "Fundación Rogelio Salmona. “Biografía” (studies at UNAL, Paris in 1948, Doctor Honoris Causa from UNAL in 2000)."],
-  fparis: ["Salmona en París", "https://www.fundacionrogeliosalmona.org/news/salmona-en-par%C3%ADs", "Fundación Rogelio Salmona. “Salmona en París” (Salmona chosen as Le Corbusier’s translator in 1947)."],
-  wikisal: ["Wikipedia", "https://en.wikipedia.org/wiki/Rogelio_Salmona", "“Rogelio Salmona.” Wikipedia (Bogotazo, work in Le Corbusier’s atelier, architecture degree at Los Andes in 1962)."],
-  ensayo: ["Ensayos, UNAL", "https://revistas.unal.edu.co/index.php/ensayo/article/view/46836", "Gamboa, P. “El edificio de Salmona para posgrados en Ciencias Humanas.” Ensayos, UNAL: building inaugurated in December 2000."],
-  gaceta: ["Gaceta UNAM", "https://www.gaceta.unam.mx/la-alberca-olimpica-de-ciudad-universitaria-cumple-65-anos/", "Gaceta UNAM. “La alberca olímpica de Ciudad Universitaria cumple 65 años” (inaugurated 10 March 1954)."],
-  unamg: ["UNAM Global", "https://unamglobal.unam.mx/global_revista/la-alberca-olimpica-de-la-unam/", "UNAM Global. “La alberca olímpica de la UNAM” (water polo qualifiers at the 1968 Games)."]
-};
-const Src = ids => h("p", { className: "src", key: "src" }, "Sources: ", ids.map(i => h("a", { key: i, href: S[i][1], target: "_blank", rel: "noopener noreferrer" }, S[i][0])));
-const RG = [
-  ["Founding and design", ["law68", "unesco", "bauhaus", "espectador", "wikicub", "area", "monuments", "openpark"]],
-  ["The owl-shaped plan", ["unimedios", "icomos", "rcs", "bauhaus"]],
-  ["Rogelio Salmona", ["fsalmona", "fparis", "wikisal", "ensayo"]],
-  ["The pool myth", ["icomos", "banrep", "rcs", "gaceta", "unamg"]],
-  ["The campus today", ["eltiempo26", "vang25", "pub24", "blu", "cams"]]
+const REFS = [
+  ["Rogelio Salmona [Internet]. Wikipedia, la enciclopedia libre; [citado 2026 nov 9]. Disponible en: ", "https://es.wikipedia.org/wiki/Rogelio_Salmona"],
+  ["Fundación Rogelio Salmona [Internet]. Bogotá: Fundación Rogelio Salmona; [citado 2026 nov 9]. Disponible en: ", "https://www.fundacionrogeliosalmona.org/"],
+  ["Albornoz Rugeles C. Rogelio Salmona: un arquitecto frente a la historia. Bogotá: Universidad de los Andes; 2019.", null],
+  ["BibloRed. Rogelio Salmona: el transformador de ciudades. Bogotá: BibloRed; 2021.", null],
+  ["Topelson, Sara (2008). Rogelio Salmona y su arquitectura. Archipielago. Revista cultural de nuestra América; Vol. 16 Núm. 59, 2008. Recuperado de ", "https://repositorio.unam.mx/contenidos/49905"],
+  ["Agencia de Noticias UNAL. Nueva serie editorial sobre Ciudad Universitaria de Bogotá [Internet]. 2014 oct 29. Disponible en: ", "https://agenciadenoticias.unal.edu.co/detalle/nueva-serie-editorial-sobre-ciudad-universitaria-de-bogota"],
+  ["Carvajal Ronderos EM. El papel del complejo del área deportiva en la estructura formal de la Ciudad Universitaria en Bogotá [Internet]. 2012. Publicación del trabajo de grado de maestría, Universidad Nacional de Colombia, 2008. ISBN 978-958-46-1389-9. Disponible en: ", "https://es.slideshare.net/slideshow/el-papel-del-complejo-del-area-deportiva-en-la-estructura-formal-de-la-ciudad-universitaria-de-bogot/14972924"],
+  ["ICOMOS Colombia. Ciudad Universitaria de Bogotá [Internet]. Disponible en: ", "https://www.icomoscolombia.org/listas-provisionales/university-city-of-bogot%C3%A1"]
 ];
 function Refs() {
   return [Tile("Sources", "References", [
-    P("Based on the podcast “Beyond the Campus: Stories of the National University of Colombia”. Sources used for each story are linked at the bottom of its card and listed here."),
-    RG.map(g => h("div", { key: g[0] }, H3(g[0]), h("ul", { className: "refs" }, g[1].map(i => h("li", { key: i }, S[i][2] + " ", h("a", { href: S[i][1], target: "_blank", rel: "noopener noreferrer" }, "Open link")))))),
-    H3("Podcast references"),
-    h("ul", { className: "refs", key: "orig" },
-      h("li", null, "Wikipedia (es): Rogelio Salmona. ", h("a", { href: "https://es.wikipedia.org/wiki/Rogelio_Salmona", target: "_blank", rel: "noopener noreferrer" }, "Open link")),
-      h("li", null, "Fundación Rogelio Salmona. Biografía."),
-      h("li", null, "Albornoz Rugeles, C. (2019). Rogelio Salmona: Un arquitecto frente a la historia. Universidad de los Andes."),
-      h("li", null, "BibloRed (2021). Rogelio Salmona: El transformador de ciudades."))
+    h("ol", { className: "refs", key: "list" }, REFS.map((r, i) => h("li", { key: i, style: { overflowWrap: "anywhere" } }, r[0], r[1] ? h("a", { href: r[1], target: "_blank", rel: "noopener noreferrer" }, r[1]) : null)))
   ], true)];
 }
 
