@@ -130,6 +130,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role=button]:focus-vis
 .qbig{font-size:22px;font-weight:700;color:var(--navy)}
 [data-theme=dark] .qbig{color:#9fc4ff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.src{font-size:13px;color:var(--muted);margin:14px 0 0!important;padding-top:8px;border-top:1px solid var(--line)}
+.src a{color:var(--steel);margin-right:12px;white-space:nowrap}
+[data-theme=dark] .src a,[data-theme=dark] .refs a{color:#9fc4ff}
+.refs{padding-left:20px}.refs li{margin-bottom:8px}.refs a{color:var(--steel)}
 </style>
 </head>
 <body>
@@ -141,9 +146,9 @@ const h = React.createElement;
 const { useState, useEffect, useRef } = React;
 const Stat = (n, l) => h("div", { className: "stat", key: l }, h(Count, { v: n }), h("span", null, l));
 const Item = (t, d) => h("div", { key: t }, h("b", null, t + " "), d);
-const Tile = (tag, title, kids, full, badge) => h("article", { className: "tile" + (full ? " full" : ""), key: title },
+const Tile = (tag, title, kids, full, badge, src) => h("article", { className: "tile" + (full ? " full" : ""), key: title },
   h("div", { className: "th" }, h("span", { className: "pill" }, tag), badge ? h("span", { className: "badge" }, "★ " + badge) : null, h("h2", null, title)),
-  h("div", { className: "tb" }, kids));
+  h("div", { className: "tb" }, kids, src ? Src(src) : null));
 const H3 = t => h("h3", null, t);
 const P = t => h("p", null, t);
 
@@ -154,20 +159,20 @@ function Campus() {
       h("div", { className: "grid", key: "g" }, Stat("1935", "Law 68, university reform"), Stat("~120 ha", "campus size today"), Stat("17", "national monuments"), Stat("1st", "university city in Latin America, as often cited")),
       H3("The people behind it"),
       P("The government invited two Germans who had come to Colombia seeking refuge from the political situation in Europe: pedagogue Fritz Karsen, who brought the educational vision, and architect Leopoldo Rother, who designed the physical space. Their work, starting around 1936, produced the first university city in Latin America, at what was then the western edge of Bogotá.")
-    ], true, "Essential"),
+    ], true, "Essential", ["law68", "unesco", "espectador", "area", "monuments"]),
     Tile("Design", "A Complete Little City", [
       P("It included faculties, research institutes, recreation areas and even student housing, similar to the American campus model. It was designed without walls, reflecting a public, open and autonomous university meant to be part of the city."),
       P("The architecture was modern and functional, influenced by the Bauhaus, with symmetrical buildings, lots of light and green spaces. The original buildings were white, so the historic core is also called “la Ciudad Blanca”, the White City.")
-    ]),
+    ], false, undefined, ["espectador", "bauhaus", "wikicub", "openpark"]),
     Tile("Today", "Open Campus vs. Safety", [
       P("The campus is no longer completely barrier-free. Its size, riots by hooded protesters, an explosion in the Sociology building in September 2025, and serious incidents during unregulated parties (including a reported sexual assault in 2024) led to reinforced fencing, cameras, lighting and ID checks."),
       P("Directors insist it remains open to the public, with academic, sports and cultural events, even concerts by the Bogotá Philharmonic. Some critics say the controls betray the original idea of Rother and Karsen."),
       h("div", { className: "callout", key: "c" }, "How do you keep a campus open to everyone, while keeping everyone safe?")
-    ]),
+    ], false, undefined, ["eltiempo26", "vang25", "pub24", "blu", "cams"]),
     Tile("Fun fact", "The Owl-Shaped Campus", [
       P("Seen from above, the campus plan looks like an owl: the main axes spread out symmetrically like wings, and the key faculty and administration buildings form the head. A famous plan drawn by Rother and Erich Lange in 1937 shows this shape."),
       P("According to architectural historians, the owl was probably not deliberate. It is more the result of Rother’s rational and organic way of organizing the campus around central circulation axes. Still, an owl, a symbol of wisdom and knowledge, fits a university perfectly.")
-    ], true)
+    ], true, undefined, ["bauhaus", "unimedios", "icomos", "rcs"])
   ];
 }
 function Salmona() {
@@ -180,7 +185,7 @@ function Salmona() {
         Item("1962", "Back in Colombia, he obtains his architecture degree from the Universidad de los Andes. Some accounts describe difficulties in completing his formal academic path."),
         Item("2000", "The Universidad Nacional inaugurates his Graduate Studies Building for the Faculty of Human Sciences and awards him a Doctor Honoris Causa.")
       )
-    ], true, "Story"),
+    ], true, "Story", ["fsalmona", "fparis", "wikisal", "ensayo"]),
     Tile("Reflection", "Why It Matters", [
       P("The paradox: the university where his formal path was complicated later invited him to design one of its important buildings and honored him for his contribution to architecture."),
       P("Academic degrees are valuable, but creativity, experience and contributions to society are also essential. A person’s professional legacy can go beyond the limits of a traditional academic path.")
@@ -195,28 +200,60 @@ function Pool() {
         h("div", { className: "m" }, h("h3", null, "❌ The myth"), P("There was a pool on campus and it was closed or forgotten.")),
         h("div", { className: "f" }, h("h3", null, "✅ The facts"), P("It was planned, never built. The pool stayed in the drawings."))
       )
-    ], true, "Myth busted"),
+    ], true, "Myth busted", ["icomos", "banrep", "rcs"]),
     Tile("Origins", "Where the Myth Comes From", [
       P("Rother’s original design included an area for sports and physical education, the Instituto de Educación Física, dating from 1937. The plan in the university’s 1939 yearbook lists an indoor swimming pool among its buildings."),
       P("But the campus was never finished as drawn: according to historian Carlos Niño Murcia, of that institute only the stadium was built. Over time, “the pool the campus was supposed to have” likely became “the pool the campus used to have.”")
-    ]),
+    ], false, undefined, ["rcs", "banrep", "icomos"]),
     Tile("Context", "A Reasonable Assumption", [
       P("It is not a crazy idea: the Ciudad Universitaria of UNAM in Mexico has an Olympic pool, built in 1954, which hosted events during the 1968 Olympic Games."),
       h("div", { className: "callout", key: "c" }, "The real story isn’t “the pool disappeared”; it’s “the pool never arrived.”")
-    ])
+    ], false, undefined, ["gaceta", "unamg"])
   ];
 }
+const S = {
+  law68: ["Law 68 of 1935", "https://revistas.unal.edu.co/index.php/revfacmed/article/download/23426/24150/81530", "Ley 68 de 1935 (7 de diciembre), Orgánica de la Universidad Nacional de Colombia (text reproduced by UNAL’s Revista de la Facultad de Medicina)."],
+  unesco: ["UNESCO", "https://whc.unesco.org/fr/listesindicatives/5759", "UNESCO World Heritage Centre. Tentative List: Ciudad Universitaria – University City of Bogotá."],
+  bauhaus: ["Bauhaus Atlas", "https://atlas-mobile.bauhaus-dessau.de/en/case-studies/the-owl-like-form-of-the-university-city-of-bogota/the-ciudad-universitaria-of-bogota-modern-influences-and-the-contributions-of-leopoldo-rother-and-fritz-karsen", "Schreiber, E. “The Ciudad Universitaria of Bogotá – Modern influences and the contributions of Leopoldo Rother and Fritz Karsen.” Bauhaus Atlas, Stiftung Bauhaus Dessau."],
+  espectador: ["El Espectador", "https://www.elespectador.com/educacion/el-campus-que-redefinio-la-educacion-del-pais-article-446367/", "“El campus que redefinió la educación del país.” El Espectador."],
+  wikicub: ["Wikipedia", "https://en.wikipedia.org/wiki/University_City_of_Bogot%C3%A1", "“University City of Bogotá” (the “White City”). Wikipedia."],
+  area: ["Acta Biológica Colombiana", "https://revistas.unal.edu.co/index.php/actabiol/article/download/63326/pdf/325528", "Rubiano & Chaparro (2006). Acta Biológica Colombiana 11(2): 87–102. Gives 121.35 ha for the campus, citing UNAL’s Oficina de Planeación (2004)."],
+  monuments: ["UNAL", "https://unal.edu.co/en/university/campus-locations-1", "Universidad Nacional de Colombia. “Campus locations”: 17 buildings declared national monuments."],
+  openpark: ["Hernández Medina", "https://repositorioslatinoamericanos.uchile.cl/handle/2250/3371745", "Hernández Medina, J. A. (2014). “Bordes de la ciudad universitaria de Bogotá: articulación y desarticulación de su contexto urbano.” Master’s thesis."],
+  eltiempo26: ["El Tiempo 2026", "https://www.eltiempo.com/vida/educacion/las-razones-detras-de-la-decision-de-la-universidad-nacional-de-implantar-controles-para-el-ingreso-al-campus-de-la-sede-bogota-3579221", "El Tiempo (18 Aug 2026). “Las razones detrás de la decisión de la Universidad Nacional de implementar controles para el ingreso al campus de la Sede Bogotá.”"],
+  vang25: ["Vanguardia 2025", "https://www.vanguardia.com/colombia/2025/09/12/revelan-nuevos-de-talles-de-la-explosion-en-universidad-nacional-de-bogota-que-dejo-un-herido/", "Vanguardia (12 Sep 2025). “Revelan nuevos detalles de explosión en la Universidad Nacional que dejó un herido.”"],
+  pub24: ["Publimetro 2024", "https://www.publimetro.co/bogota/2024/12/20/detalles-del-abuso-sexual-a-una-mujer-en-la-universidad-nacional-no-se-ha-hecho-la-denuncia-oficial/", "Publimetro (20 Dec 2024). “Detalles del abuso sexual a una mujer en la Universidad Nacional; no se ha hecho la denuncia oficial.”"],
+  blu: ["Blu Radio", "https://www.bluradio.com/regiones/bogota/estudiantes-y-docentes-frenaron-actos-violentos-de-encapuchados-en-la-nacional-segun-vicerrectora-so35", "Blu Radio. “Estudiantes y docentes frenaron actos violentos de encapuchados en la Nacional, según vicerrectora” (open-campus policy)."],
+  cams: ["Minuto30", "https://www.minuto30.com/desmanes-en-la-universidad-nacional-desalojaron-el-campus-y-no-habra-actividades-este-viernes/1725901/", "Minuto30. “Desmanes en la Universidad Nacional: desalojaron el campus y no habrá actividades este viernes” (security plan including expanding the camera system)."],
+  unimedios: ["Carta Universitaria", "http://historico.cartauniversitaria.unal.edu.co/ediciones/15/10.htm", "Carta Universitaria no. 15, Unimedios UNAL: Rother designed the campus master plan, whose perimeter is owl-shaped."],
+  icomos: ["ICOMOS Colombia", "https://www.icomoscolombia.org/listas-provisionales/university-city-of-bogot%C3%A1", "ICOMOS Colombia. “Ciudad Universitaria de Bogotá” (provisional list): the stadium oval forms the west side of the owl’s head; the pool and baseball field were never built."],
+  banrep: ["Credencial Historia", "https://www.banrepcultural.org/biblioteca-virtual/credencial-historia/numero-344/la-ciudad-universitaria-de-bogota", "“La Ciudad Universitaria de Bogotá.” Credencial Historia no. 344, Banco de la República: of the Instituto de Educación Física (1937) only the stadium was built."],
+  rcs: ["Rev. Colombiana de Sociología", "https://www.redalyc.org/pdf/5515/551556227003.pdf", "Revista Colombiana de Sociología, on the Alfonso López and El Campín stadiums: the Instituto de Educación Física was to include a covered 50 m Olympic pool (citing Niño, 2003); Rother drew the plan from the form of an owl."],
+  fsalmona: ["Fundación Salmona", "https://www.fundacionrogeliosalmona.org/biografia", "Fundación Rogelio Salmona. “Biografía” (studies at UNAL, Paris in 1948, Doctor Honoris Causa from UNAL in 2000)."],
+  fparis: ["Salmona en París", "https://www.fundacionrogeliosalmona.org/news/salmona-en-par%C3%ADs", "Fundación Rogelio Salmona. “Salmona en París” (Salmona chosen as Le Corbusier’s translator in 1947)."],
+  wikisal: ["Wikipedia", "https://en.wikipedia.org/wiki/Rogelio_Salmona", "“Rogelio Salmona.” Wikipedia (Bogotazo, work in Le Corbusier’s atelier, architecture degree at Los Andes in 1962)."],
+  ensayo: ["Ensayos, UNAL", "https://revistas.unal.edu.co/index.php/ensayo/article/view/46836", "Gamboa, P. “El edificio de Salmona para posgrados en Ciencias Humanas.” Ensayos, UNAL: building inaugurated in December 2000."],
+  gaceta: ["Gaceta UNAM", "https://www.gaceta.unam.mx/la-alberca-olimpica-de-ciudad-universitaria-cumple-65-anos/", "Gaceta UNAM. “La alberca olímpica de Ciudad Universitaria cumple 65 años” (inaugurated 10 March 1954)."],
+  unamg: ["UNAM Global", "https://unamglobal.unam.mx/global_revista/la-alberca-olimpica-de-la-unam/", "UNAM Global. “La alberca olímpica de la UNAM” (water polo qualifiers at the 1968 Games)."]
+};
+const Src = ids => h("p", { className: "src", key: "src" }, "Sources: ", ids.map(i => h("a", { key: i, href: S[i][1], target: "_blank", rel: "noopener noreferrer" }, S[i][0])));
+const RG = [
+  ["Founding and design", ["law68", "unesco", "bauhaus", "espectador", "wikicub", "area", "monuments", "openpark"]],
+  ["The owl-shaped plan", ["unimedios", "icomos", "rcs", "bauhaus"]],
+  ["Rogelio Salmona", ["fsalmona", "fparis", "wikisal", "ensayo"]],
+  ["The pool myth", ["icomos", "banrep", "rcs", "gaceta", "unamg"]],
+  ["The campus today", ["eltiempo26", "vang25", "pub24", "blu", "cams"]]
+];
 function Refs() {
   return [Tile("Sources", "References", [
-    P("Based on the podcast “Beyond the Campus: Stories of the National University of Colombia”."),
-    h("ul", { key: "u" },
-      h("li", null, "Wikipedia (es): Rogelio Salmona."),
+    P("Based on the podcast “Beyond the Campus: Stories of the National University of Colombia”. Sources used for each story are linked at the bottom of its card and listed here."),
+    RG.map(g => h("div", { key: g[0] }, H3(g[0]), h("ul", { className: "refs" }, g[1].map(i => h("li", { key: i }, S[i][2] + " ", h("a", { href: S[i][1], target: "_blank", rel: "noopener noreferrer" }, "Open link")))))),
+    H3("Podcast references"),
+    h("ul", { className: "refs", key: "orig" },
+      h("li", null, "Wikipedia (es): Rogelio Salmona. ", h("a", { href: "https://es.wikipedia.org/wiki/Rogelio_Salmona", target: "_blank", rel: "noopener noreferrer" }, "Open link")),
       h("li", null, "Fundación Rogelio Salmona. Biografía."),
       h("li", null, "Albornoz Rugeles, C. (2019). Rogelio Salmona: Un arquitecto frente a la historia. Universidad de los Andes."),
-      h("li", null, "BibloRed (2021). Rogelio Salmona: El transformador de ciudades."),
-      h("li", null, "Niño Murcia, C., historian cited in the podcast on the Instituto de Educación Física (add full reference)."),
-      h("li", null, "Universidad Nacional de Colombia yearbook, 1939: plan listing an indoor swimming pool (add full reference).")
-    )
+      h("li", null, "BibloRed (2021). Rogelio Salmona: El transformador de ciudades."))
   ], true)];
 }
 
